@@ -88,11 +88,7 @@ class Compression(abc.ABC):
     ) -> bool:
         source = Path(source).expanduser().absolute()
 
-        if target is None:
-            target = self.filepath(source)
-            # assert target != source, "Please provide a target file to compress to"
-        else:
-            target = Path(target)
+        target = self.filepath(source) if target is None else Path(target)
 
         try:
             return self._compress(
@@ -209,7 +205,11 @@ class Compression(abc.ABC):
 
 class Nocompression(Compression, extension=("none", "tar"), prio=0):
     def _compress(
-        self, source: Path, target: Path, level: int = DEFAULT_COMPRESSION_LEVEL, overwrite: bool = True
+        self,
+        source: Path,
+        target: Path,
+        level: int = DEFAULT_COMPRESSION_LEVEL,  # noqa: ARG002
+        overwrite: bool = True,  # noqa: ARG002
     ) -> bool:
         if source.is_dir():
             tar = local["tar"]
@@ -221,7 +221,7 @@ class Nocompression(Compression, extension=("none", "tar"), prio=0):
 
         return True
 
-    def _decompress(self, source: Path, target: Path, overwrite: bool = True) -> bool:
+    def _decompress(self, source: Path, target: Path, overwrite: bool = True) -> bool:  # noqa: ARG002
         if source.suffix == ".tar":
             target.mkdir(exist_ok=True)
             tar = local["tar"]

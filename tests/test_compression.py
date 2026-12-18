@@ -100,7 +100,7 @@ def test_noop():
 
     # false because it is not available
     assert not Compression.for_extension("noop")
-    assert not Noop.is_available()
+    assert not Noop.is_available()  # ty: ignore[abstract-method-call]
 
     assert not Compression.for_extension("fake")
 
@@ -116,7 +116,7 @@ def test_nocompression():
         bigfile = dir_path / "myfile.txt"
         bigfile.write_text(DATA)
 
-        lilfile = dir_path / f"myfile.txt"
+        lilfile = dir_path / "myfile.txt"
 
         assert compressor.compress(bigfile)
 
@@ -140,7 +140,7 @@ def test_nocompression():
         file2 = child_d / "small.txt"
         file2.write_text("-")
 
-        lilfile = parent_d / f"somefolder.tar"
+        lilfile = parent_d / "somefolder.tar"
 
         assert compressor.compress(child_d)
 
@@ -160,6 +160,7 @@ def test_best():
 
 def test_compress_decompress_without_filename():
     c = Compression.best()
+    assert c is not None
 
     with tempfile.TemporaryDirectory() as d, chdir(d):
         p = Path(d)

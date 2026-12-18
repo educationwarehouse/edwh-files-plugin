@@ -6,7 +6,7 @@ build-backend = "uv_build"
 name = "edwh-files-plugin"
 description = '`edwh` plugin for files.edwh.nl'
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 license-expression = "MIT"
 keywords = []
 authors = [
@@ -16,9 +16,8 @@ authors = [
 classifiers = [
     "Development Status :: 4 - Beta",
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
     "Programming Language :: Python :: Implementation :: CPython",
@@ -36,7 +35,8 @@ version = "1.2.0"
 [project.optional-dependencies]
 dev = [
     "edwh",
-    "black",
+    "ruff",
+    "ty",
     "pytest",
     "pytest-coverage",
 ]
@@ -99,12 +99,8 @@ fix = "patch"
 perf = "patch"
 refactor = "patch"
 
-[tool.black]
-target-version = ["py310"]
-line-length = 120
-
 [tool.ruff]
-target-version = "py310"
+target-version = "py312"
 line-length = 120
 
 [tool.ruff.lint]
@@ -122,7 +118,7 @@ select = [
     "PTH", # use pathlib
     "RUF", # ruff rules
     "C90", # mccabe (complexity)
-    #    "I", # isort
+    "I", # isort
     "N", # pep-8 naming
     # "D", # pydocstyle
     # "UP", # pyupgrade
